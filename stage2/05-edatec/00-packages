@@ -1,0 +1,14 @@
+resolvconf
+udhcpc
+gpiod
+i2c-tools
+python3-serial python3-can
+util-linux-extra
+libpam-pwquality
+libasound2-plugins
+libpulsedsp
+pulseaudio-utils
+pulseaudio
+dkms
+picocom
+can-utils

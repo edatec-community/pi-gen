@@ -1,0 +1,12 @@
+IMG_NAME=edatec-trixie-arm64
+ENABLE_SSH=1
+FIRST_USER_NAME=pi
+TARGET_HOSTNAME=raspberrypi
+FIRST_USER_PASS=raspberry
+DISABLE_FIRST_BOOT_USER_RENAME=1
+USE_QCOW2=0
+#APT_PROXY=http://xx.xx.xx.xx:xxxx
+KEYBOARD_KEYMAP=us
+KEYBOARD_LAYOUT="English (US)"
+TIMEZONE_DEFAULT=Asia/Shanghai
+ED_WORK_DIR=edatec-trixie-arm64
