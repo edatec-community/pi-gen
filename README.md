@@ -467,3 +467,19 @@ For builds outside Docker, `qemu-user-binfmt` must also be installed and its int
 registered (`ls /proc/sys/fs/binfmt_misc` should list `qemu-aarch64`); on distributions whose
 `qemu-user` binaries are still dynamically linked, install `qemu-user-static` instead.
 Docker builds need nothing else on the host.
+
+### EDATEC Hailo images
+
+From the repository directory, prevent the intermediate stages from exporting
+their own images, then build the desired Hailo variant:
+
+```sh
+touch stage2/SKIP_IMAGES stage4/SKIP_IMAGES
+sudo ./build.sh -c config_hailo
+sudo env HAILO_LITE=1 WORK_DIR="$PWD/work/edatec-hailo-lite" ./build.sh -c config_hailo
+```
+
+The first build exports the desktop variant. The second exports the Lite
+variant using a separate work directory. Use separate checkouts or remove the
+two skip markers before exporting images with `config_trixie`.
+Select PCIe settings during deployment for the target hardware.

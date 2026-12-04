@@ -1,0 +1,8 @@
+source "${BASE_DIR}/config_trixie"
+
+IMG_NAME=edatec-hailo-trixie-arm64
+if [ "${HAILO_LITE:-0}" = "1" ]; then
+	STAGE_LIST="stage0 stage1 stage2 variants/hailo"
+else
+	STAGE_LIST="stage0 stage1 stage2 stage3 stage4 variants/hailo"
+fi
