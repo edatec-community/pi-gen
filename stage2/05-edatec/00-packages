@@ -12,3 +12,4 @@ pulseaudio
 dkms
 picocom
 can-utils
+tpm2-tools
