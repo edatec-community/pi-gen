@@ -1,0 +1,17 @@
+# 1.47" LCD (SPI1 + JD9853)
+dtoverlay=spi1-1cs,cs0_pin=18,cs0_spidev=off
+dtoverlay=mipi-dbi-spi,spi1-0,speed=48000000,write-only
+dtparam=width=172,height=320,x-offset=34,y-offset=0
+dtparam=width-mm=17,height-mm=32
+dtparam=reset-gpio=27,dc-gpio=25
+
+# LCD PWM Backlight (GPIO12)
+dtoverlay=lcd-pwm-bl-gpio12
+
+# Capacitive Touch (I2C3 + AXS5106L)
+dtoverlay=i2c3-pi5,pins_22_23
+dtoverlay=axs5106l-i2c3,invx
+
+# On-board Peripherals (I2C2, SPI0 TPM)
+dtoverlay=i2c2-pi5
+dtoverlay=tpm-slb9670

@@ -1,0 +1,47 @@
+// SPDX-License-Identifier: GPL-2.0
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		target = <&rp1_gpio>;
+		__overlay__ {
+			axs5106l_int_pin: axs5106l_int_pin {
+				function = "gpio";
+				pins = "gpio6";
+				bias-pull-up;
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&i2c3>;
+		__overlay__ {
+			#address-cells = <1>;
+			#size-cells = <0>;
+			status = "okay";
+
+			axs5106l: axs5106l@63 {
+				compatible = "chipsourcetek,axs5106l";
+				reg = <0x63>;
+				pinctrl-names = "default";
+				pinctrl-0 = <&axs5106l_int_pin>;
+				interrupt-parent = <&rp1_gpio>;
+				interrupts = <6 2>;             /* GPIO6, 2=IRQ_TYPE_EDGE_FALLING */
+				reset-gpios = <&rp1_gpio 17 1>; /* GPIO17, 1=GPIO_ACTIVE_LOW */
+				touchscreen-size-x = <172>;
+				touchscreen-size-y = <320>;
+			};
+		};
+	};
+
+	__overrides__ {
+		invx   = <&axs5106l>, "touchscreen-inverted-x?";
+		invy   = <&axs5106l>, "touchscreen-inverted-y?";
+		swapxy = <&axs5106l>, "touchscreen-swapped-x-y?";
+		sizex  = <&axs5106l>, "touchscreen-size-x:0";
+		sizey  = <&axs5106l>, "touchscreen-size-y:0";
+	};
+};

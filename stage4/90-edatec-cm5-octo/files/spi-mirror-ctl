@@ -1,0 +1,25 @@
+#!/bin/bash
+set -e
+
+ACTION="${1:-stop}"
+SRC_OUTPUT="${2:-HDMI-A-1}"
+DST_OUTPUT="${3:-SPI-1}"
+
+LOCK_FILE="${XDG_RUNTIME_DIR:-/tmp}/spi-mirror-ctl.lock"
+exec 9>"${LOCK_FILE}"
+flock -x 9
+
+pkill -x wl-mirror >/dev/null 2>&1 || true
+
+case "${ACTION}" in
+	start)
+		sleep 0.5
+		nohup wl-mirror --fullscreen-output "${DST_OUTPUT}" "${SRC_OUTPUT}" >/dev/null 2>&1 &
+		;;
+	stop)
+		;;
+	*)
+		echo "Usage: $0 {start [SRC_OUTPUT] [DST_OUTPUT]|stop}" >&2
+		exit 1
+		;;
+esac

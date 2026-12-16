@@ -1,0 +1,40 @@
+// SPDX-License-Identifier: GPL-2.0
+/dts-v1/;
+/plugin/;
+
+/ {
+	compatible = "brcm,bcm2712";
+
+	fragment@0 {
+		target = <&rp1_gpio>;
+		__overlay__ {
+			lcd_bl_pwm_pin: lcd_bl_pwm_pin {
+				pins = "gpio12";
+				function = "pwm0";
+			};
+		};
+	};
+
+	fragment@1 {
+		target = <&rp1_pwm0>;
+		__overlay__ {
+			status = "okay";
+			pinctrl-names = "default";
+			pinctrl-0 = <&lcd_bl_pwm_pin>;
+		};
+	};
+
+	fragment@2 {
+		target-path = "/";
+		__overlay__ {
+			lcd_pwm_backlight {
+				compatible = "pwm-backlight";
+				/* rp1_pwm0 #pwm-cells = <3>: channel=0 (GPIO12), period=1000000ns (1kHz), flags=0 */
+				pwms = <&rp1_pwm0 0 1000000 0>;
+				brightness-levels = <0 255>;
+				num-interpolated-steps = <255>;
+				default-brightness-level = <200>;
+			};
+		};
+	};
+};

@@ -1,0 +1,15 @@
+profile hdmi-spi-mirror {
+    output HDMI-A-1 enable position 0,0
+    output SPI-1 enable mode 172x320 position 4096,0 transform normal
+    exec /usr/local/bin/spi-mirror-ctl start HDMI-A-1 SPI-1
+}
+
+profile spi-only {
+    output SPI-1 enable scale 0.500000 mode 172x320 position 0,0 transform normal
+    exec /usr/local/bin/spi-mirror-ctl stop
+}
+
+profile hdmi-only {
+    output HDMI-A-1 enable position 0,0
+    exec /usr/local/bin/spi-mirror-ctl stop
+}
