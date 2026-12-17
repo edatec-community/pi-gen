@@ -176,6 +176,9 @@ do
 	esac
 done
 
+export HAILO="${HAILO:-0}"
+export PRODUCT="${PRODUCT}"
+
 export PI_GEN=${PI_GEN:-pi-gen}
 export PI_GEN_REPO=${PI_GEN_REPO:-https://github.com/RPi-Distro/pi-gen}
 export PI_GEN_RELEASE=${PI_GEN_RELEASE:-Raspberry Pi reference}
